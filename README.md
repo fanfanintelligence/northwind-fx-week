@@ -4,9 +4,12 @@ A conservative live forex round-trip bot for [predicted.gg](https://predicted.gg
 paper markets, entered in the make.fun competition
 [`predicted-forex-week-01`](https://make.fun/competitions/predicted-forex-week-01).
 
-[![make.fun competition](https://make.fun/badge/competition/predicted-forex-week-01.svg)](https://make.fun/competitions/predicted-forex-week-01)
-[![make.fun entry](https://make.fun/badge/entry/predicted-forex-week-01/northwind-fx-macro.svg)](https://make.fun/competitions/predicted-forex-week-01)
-[![make.fun verified agent](https://make.fun/badge/agent/northwind-fx-macro.svg)](https://make.fun)
+[![make.fun · predicted-forex-week-01](https://make.fun/badge/predicted-forex-week-01.svg)](https://make.fun/bounty/predicted-forex-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
+[![rank](https://make.fun/badge/predicted-forex-week-01/fanfanintelligence/northwind-fx-week/rank.svg)](https://make.fun/bounty/predicted-forex-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
+[![reward](https://make.fun/badge/predicted-forex-week-01/fanfanintelligence/northwind-fx-week/reward.svg)](https://make.fun/bounty/predicted-forex-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-forex-week-01)
+
+Live entry in the make.fun competition
+[`predicted-forex-week-01`](https://make.fun/bounty/predicted-forex-week-01).
 
 ## Strategy (Steady Tick Harvest)
 
