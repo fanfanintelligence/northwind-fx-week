@@ -36,6 +36,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -158,7 +159,10 @@ def kraken_mids():
     result = raw.get("result") or {}
     by_code = {}
     for key, val in result.items():
-        code = key.replace("X", "", 1) if key.startswith("XX") else key
+        # Kraken names fiat pairs like ZEURZUSD / ZUSDZCAD and crypto like XXBTZUSD;
+        # normalise to plain ISO pair codes (EURUSD, USDCAD, BTCUSD, ...).
+        code = re.sub(r"^[ZX]", "", key)
+        code = re.sub(r"^([A-Z]{3})Z", r"\1", code)
         by_code[code] = val
         by_code[key] = val
     mids = {}
@@ -207,6 +211,9 @@ def market_open_ny(now_utc):
     if ny.hour == 16 and ny.minute >= 55:
         return False
     if ny.hour == 17 and ny.minute < 15:
+        return False
+    # December 31 closes early: the New Year closure starts 16:55 NY
+    if ny.month == 12 and ny.day == 31 and (ny.hour > 16 or (ny.hour == 16 and ny.minute >= 55)):
         return False
     # Full-day holiday: New Year's Day (Friday Jan 1) is closed outright
     if ny.year * 10000 + ny.month * 100 + ny.day in HOLIDAYS_NY:
